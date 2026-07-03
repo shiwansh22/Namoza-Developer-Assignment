@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrthoNow — Get an Expert Orthopaedic Opinion in Bengaluru</title>
+<meta name="description" content="Book a consultation with OrthoNow's orthopaedic specialists in Bengaluru. For knee and back pain that's been building for too long.">
+
+<style>
+  /* 
+     DESIGN TOKENS
+      */
+  :root {
+    --bg: #F6F7F5;
+    --surface: #FFFFFF;
+    --ink: #16233B;
+    --ink-soft: #4A5568;
+    --ink-faint: #8895A7;
+    --accent: #E1543A;
+    --accent-dark: #C43F28;
+    --line: #DDE3E0;
+    --success: #2F7D5C;
+    --success-bg: #EAF5EF;
+    --error: #C43F28;
+
+    --font-display: Georgia, 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+    --radius: 10px;
+    --shadow-card: 0 8px 30px rgba(22, 35, 59, 0.08);
+    --max-width: 480px;
+  }
+
+  /* 
+     RESET & BASE
+      */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  a { color: inherit; }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Visible focus states for keyboard users */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* 
+     LAYOUT
+      */
+  .page {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px 100px; /* bottom padding clears the mobile sticky CTA */
+  }
+
+  @media (min-width: 640px) {
+    .page { padding-bottom: 60px; }
+  }
+
+  /* 
+     HERO
+      */
+  .hero {
+    position: relative;
+    padding: 40px 0 28px;
+    overflow: hidden;
+  }
+
+  /* Signature element: a single continuous line motif suggesting a
+     spine/posture curve. Decorative only — hidden from screen readers. */
+  .spine-line {
+    position: absolute;
+    top: -10px;
+    right: -40px;
+    width: 160px;
+    height: 220px;
+    opacity: 0.12;
+    z-index: 0;
+  }
+
+  .eyebrow {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 7vw, 36px);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+
+  .subhead {
+    position: relative;
+    z-index: 1;
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 44ch;
+  }
+
+  /* 
+     TRUST BAR
+      */
+  .trust {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 0;
+    margin: 20px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .trust-item svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--success);
+  }
+
+  .trust-item strong { color: var(--ink); font-weight: 600; }
+
+  /* 
+     FORM CARD
+      */
+  .form-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: 24px 20px;
+    margin-top: 8px;
+  }
+
+  .form-card h2 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .form-microcopy {
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-bottom: 18px;
+  }
+
+  .field {
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 16px; /* 16px prevents iOS auto-zoom on focus */
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    transition: border-color 0.15s ease;
+  }
+
+  .field input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  .field-error {
+    display: none;
+    font-size: 12px;
+    color: var(--error);
+    margin-top: 6px;
+  }
+
+  .field.has-error input { border-color: var(--error); }
+  .field.has-error .field-error { display: block; }
+
+  .cta-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 8px;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  .cta-button:hover { background: var(--accent-dark); }
+  .cta-button:active { transform: scale(0.99); }
+
+  .privacy-note {
+    font-size: 12px;
+    color: var(--ink-faint);
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  /* 
+     THANK-YOU STATE
+      */
+  .thank-you {
+    display: none;
+    background: var(--success-bg);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    margin-top: 8px;
+  }
+
+  .thank-you.visible { display: block; }
+  .form-card.hidden { display: none; }
+
+  .thank-you svg {
+    width: 40px;
+    height: 40px;
+    color: var(--success);
+    margin: 0 auto 14px;
+  }
+
+  .thank-you h2 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .thank-you p {
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  /* 
+     STICKY MOBILE CTA
+     Only shown once the form has scrolled out of view —
+     keeps the primary action reachable with a thumb without
+     competing with the real form when it's already visible.
+      */
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 20px rgba(22, 35, 59, 0.08);
+
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+  }
+
+  .sticky-cta.visible { transform: translateY(0); }
+
+  .sticky-cta button {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 8px;
+  }
+
+  @media (min-width: 640px) {
+    .sticky-cta { display: none; } /* desktop: form is always in view */
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!--HERO -->
+  <section class="hero">
+    <!-- Decorative signature line — a simplified spine curve -->
+    <svg class="spine-line" viewBox="0 0 160 220" fill="none" aria-hidden="true">
+      <path d="M100 10 C 60 40, 130 70, 80 100 C 40 130, 120 150, 70 180 C 40 200, 90 210, 60 220"
+            stroke="#16233B" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <p class="eyebrow">OrthoNow · Bengaluru</p>
+    <h1>That knee or back pain isn't going away on its own.</h1>
+    <p class="subhead">
+      Back-to-back meetings, long commutes, no time to stretch — Bengaluru's work life is hard on your joints.
+      Talk to an orthopaedic specialist before it gets worse.
+    </p>
+  </section>
+
+  <!--TRUST BAR -->
+  <section class="trust" aria-label="Why patients trust OrthoNow">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5"/>
+      </svg>
+      <span><strong>9 clinics</strong> across Bengaluru, Hyderabad &amp; Chennai</span>
+    </div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M20 6L9 17l-5-5"/>
+      </svg>
+      <span>Orthopaedic specialists with <strong>15+ years</strong> average experience</span>
+    </div>
+  </section>
+
+  <!--FORM -->
+  <section id="booking-form" class="form-card" aria-live="polite">
+    <h2>Book your consultation</h2>
+    <p class="form-microcopy">Just your name and number — our care coordinator calls you back within the hour.</p>
+
+    <form id="consultationForm" novalidate>
+      <div class="field" id="nameField">
+        <label for="fullName">Full name</label>
+        <input type="text" id="fullName" name="fullName" autocomplete="name" required>
+        <p class="field-error">Please enter your name.</p>
+      </div>
+
+      <div class="field" id="phoneField">
+        <label for="phone">Phone number</label>
+        <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" required>
+        <p class="field-error">Please enter a valid 10-digit mobile number.</p>
+      </div>
+
+      <button type="submit" class="cta-button">Book your consultation</button>
+      <p class="privacy-note">Your information is used only to schedule your consultation.</p>
+    </form>
+  </section>
+
+  <!-- Thank-you state (shown after successful submit, no page reload) -->
+  <section class="thank-you" id="thankYou" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M20 6L9 17l-5-5"/>
+    </svg>
+    <h2>You're in the queue</h2>
+    <p>Thanks — our care coordinator will call you within the hour to confirm your consultation slot.</p>
+  </section>
+
+</div>
+
+<!-- 
+     STICKY MOBILE CTA
+     Reveals itself once the form scrolls out of view.
+      -->
+<div class="sticky-cta" id="stickyCta">
+  <button type="button" id="stickyCtaButton">Book your consultation</button>
+</div>
+
+<script>
+  (function () {
+    'use strict';
+
+    var form = document.getElementById('consultationForm');
+    var formCard = document.querySelector('.form-card');
+    var thankYou = document.getElementById('thankYou');
+    var nameField = document.getElementById('nameField');
+    var phoneField = document.getElementById('phoneField');
+    var nameInput = document.getElementById('fullName');
+    var phoneInput = document.getElementById('phone');
+
+    // Basic Indian mobile number pattern: 10 digits, starting 6-9.
+    var PHONE_PATTERN = /^[6-9]\d{9}$/;
+
+    /**
+     * Validates the two fields. Returns true if the form is valid,
+     * toggling inline error states as it goes.
+     */
+    function validate() {
+      var isValid = true;
+
+      if (nameInput.value.trim().length === 0) {
+        nameField.classList.add('has-error');
+        isValid = false;
+      } else {
+        nameField.classList.remove('has-error');
+      }
+
+      var digitsOnly = phoneInput.value.replace(/\D/g, '');
+      if (!PHONE_PATTERN.test(digitsOnly)) {
+        phoneField.classList.add('has-error');
+        isValid = false;
+      } else {
+        phoneField.classList.remove('has-error');
+      }
+
+      return isValid;
+    }
+
+    /**
+     * Fires the GTM dataLayer event for a completed booking.
+     * No PII (name/phone) is pushed — only flags and context GTM/GA4 need.
+     */
+    function pushConsultationFormSubmitted() {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'consultation_form_submitted',
+        form_location: 'landing_orthonow_bengaluru_kneeback',
+        clinic_campaign: 'get_expert_opinion_bengaluru',
+        lead_type: 'consultation_request'
+      });
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault(); // no page reload
+
+      if (!validate()) return;
+
+      pushConsultationFormSubmitted();
+
+      // Swap the form for the thank-you state without a reload.
+      formCard.classList.add('hidden');
+      thankYou.classList.add('visible');
+
+      // Hide the sticky CTA too — there's nothing left for it to point to.
+      stickyCta.classList.remove('visible');
+    });
+
+    // 
+    // STICKY MOBILE CTA
+    // Shows once the real form scrolls out of the viewport,
+    // hides again once the form (or the thank-you state) is visible.
+    // 
+    var stickyCta = document.getElementById('stickyCta');
+    var stickyCtaButton = document.getElementById('stickyCtaButton');
+    var bookingSection = document.getElementById('booking-form');
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        var formVisible = entries[0].isIntersecting;
+        var alreadySubmitted = thankYou.classList.contains('visible');
+        stickyCta.classList.toggle('visible', !formVisible && !alreadySubmitted);
+      }, { threshold: 0.15 });
+
+      observer.observe(bookingSection);
+    }
+
+    stickyCtaButton.addEventListener('click', function () {
+      bookingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      nameInput.focus({ preventScroll: true });
+    });
+
+  })();
+</script>
+
+</body>
+</html>
